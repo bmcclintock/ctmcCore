@@ -1,11 +1,10 @@
 # ctmcCore
 
 Shared numerical core for the continuous-time Markov chain (CTMC) movement packages
-[walk](https://github.com/bmcclintock/walk) and [moveMMPP](https://github.com/bmcclintock/moveMMPP).
+[walk](https://github.com/dsjohnson/walk) and [moveMMPP](https://github.com/dsjohnson/moveMMPP).
 
 Both packages fit CTMC movement models by uniformization, using OpenMP-parallel likelihood,
-gradient and prediction engines. ctmcCore holds the code that has to be **identical** in both,
-so a fix or a tuning change is made once:
+gradient and prediction engines. 
 
 | Header (`inst/include/`) | Contents |
 |---|---|

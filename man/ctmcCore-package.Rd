@@ -21,6 +21,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Brett T. McClintock \email{brett.mcclintock@noaa.gov}
   \item Devin S. Johnson \email{devin.johnson@noaa.gov}
 }
 
