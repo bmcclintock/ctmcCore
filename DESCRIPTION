@@ -1,0 +1,25 @@
+Package: ctmcCore
+Title: Shared Numerical Core for Continuous-Time Markov Chain Movement Models
+Version: 0.1.0
+Authors@R: c(
+    person("Brett T.", "McClintock", email = "brett.mcclintock@noaa.gov", role = c("aut", "cre")),
+    person("Devin S.", "Johnson", email = "devin.johnson@noaa.gov", role = "aut")
+    )
+Description: Header-only C++ code and R helpers shared by the 'walk' and
+    'moveMMPP' packages: Poisson truncation windows and weights for
+    uniformization, numerically stable inverse link functions, a run-control
+    object for OpenMP engines (user interrupts and a cap on the uniformization
+    series length), the shared accuracy constants, and R utilities for
+    stationary distributions and Hessians. Packages use the C++ code via
+    'LinkingTo: ctmcCore' and '#include <ctmcCore.h>'.
+License: GPL-3
+URL: https://github.com/bmcclintock/ctmcCore
+BugReports: https://github.com/bmcclintock/ctmcCore/issues
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: Matrix, methods, stats
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+NeedsCompilation: yes
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.2.3
