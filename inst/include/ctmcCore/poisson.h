@@ -20,6 +20,7 @@ namespace ctmc {
 //   left tail   sum_{n<L} p_n <= p_{L-1} / (1 - (L - 1) / alpha)
 // Costs one lgamma + one exp call and O(sqrt(alpha)) multiplications, instead of summing the
 // series from n = 0 (which loses the lower tail to cancellation for large alpha).
+// The window is then widened by one term on each side (see the end of the function).
 // alpha <= 0 (or NaN) gives [0, 0].
 inline void poisson_window(double alpha, double tol, int& m_lower, int& m) {
   if (!(alpha > 0.0)) {
@@ -57,6 +58,11 @@ inline void poisson_window(double alpha, double tol, int& m_lower, int& m) {
       p_cur = p_prev;
     }
   }
+
+  // One extra term on each side. The loops above stop at the first index whose tail BOUND
+  // meets tw, so the actual missed mass is often close to tw. The cost is two more terms per step.
+  ++m;
+  if (m_lower > 0) --m_lower;
 }
 
 // Upper truncation point for a RELATIVE accuracy requirement: the smallest m >= floor(alpha)

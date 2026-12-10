@@ -1,6 +1,6 @@
 Package: ctmcCore
 Title: Shared Numerical Core for Continuous-Time Markov Chain Movement Models
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("Brett T.", "McClintock", email = "brett.mcclintock@noaa.gov", role = c("aut", "cre")),
     person("Devin S.", "Johnson", email = "devin.johnson@noaa.gov", role = "aut")

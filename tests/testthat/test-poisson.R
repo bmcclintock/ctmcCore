@@ -13,8 +13,9 @@ test_that("poisson_window() bounds both tails by tol / 4 and is tight", {
       hi <- stats::ppois(m, a, lower.tail = FALSE)
       expect_lte(lo, tw * (1 + 1e-8))
       expect_lte(hi, tw * (1 + 1e-8))
-      # not much wider than needed: one term less on the right misses more than tw / 100
-      if (m > floor(a)) expect_gt(stats::ppois(m - 1, a, lower.tail = FALSE), tw / 100)
+      # not much wider than needed (the window has one deliberate extra term on each side):
+      # two terms less on the right misses more than tw / 100
+      if (m - 1 > floor(a)) expect_gt(stats::ppois(m - 2, a, lower.tail = FALSE), tw / 100)
     }
   }
   expect_equal(unname(poisson_window(c(0, -1, NaN), 1e-8)), matrix(0L, 3, 2))
